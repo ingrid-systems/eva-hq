@@ -21,7 +21,7 @@ Verdeel de pillars daarna over de maand zodat geen twee opeenvolgende slots op h
 Sectie 2 van planner.md geeft de bronverdeling over Oogst, Hergebruik, Inspiratie en Eigen. Vertaal ook die naar aantallen over de maand en verdeel ze over de slots. Twee koppelingen die helpen bij het toewijzen, geen harde regels:
 
 - Oogst past goed bij Authority en Vision (een fragment uit een les of Q&A is meestal inhoudelijk).
-- Hergebruik past bij elke pillar; kijk in de voorraad welke pillars daar het meest in zitten en zet hergebruik-slots daar waar de voorraad iets te bieden heeft.
+- Hergebruik past bij elke pillar; kijk in de Content-database welke pillars het meest Published-posts buiten de hergebruiktermijn hebben (en met `Niet hergebruiken` uit), en zet hergebruik-slots daar waar iets te bieden is.
 - Eigen past goed bij Connection en Embodiment (persoonlijk, actueel, niet uit een bron te halen).
 
 Staat de bronverdeling op 0 voor een bron, dan komt die bron niet voor. Staat Oogst boven 0 terwijl sectie 4 op "Gekoppeld: nee" staat, zie Foutafhandeling in SKILL.md.
@@ -50,7 +50,7 @@ Per slot één item in de Content-database, in één batch:
 | Type | Marketing |
 | Publicatie | de datum, zonder tijd |
 | Pillar | de pillar |
-| Bron | de bron; bij Launch-slots de bron waar de lanceerpost uit komt (meestal Eigen, of Hergebruik als er een eerdere lancering in de voorraad zit) |
+| Bron | de bron; bij Launch-slots de bron waar de lanceerpost uit komt (meestal Eigen, of Hergebruik als er een eerdere lancering in de Content-database staat) |
 | Etalage | de naam uit sectie 6, of leeg |
 | Notities | leeg, behalve bij crosspost ("crosspost van [datum]") en bij Launch-slots (de fase, bijvoorbeeld "Lancering [aanbod], fase: aftellen, deadline 25 okt") |
 

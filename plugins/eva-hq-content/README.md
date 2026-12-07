@@ -1,15 +1,16 @@
 # eva-hq-content
 
-Het contentsysteem van EVA HQ (Content Creation). Zes skills die samen het hele traject dekken: verzamelen, kiezen, plannen, schrijven en hergebruiken.
+Het contentsysteem van EVA HQ (Content Creation). Zeven skills die samen het hele traject dekken: verzamelen, kiezen, plannen, schrijven en hergebruiken.
 
 | Skill | Aanroep | Wat het doet |
 |---|---|---|
 | briefing | `@briefing` | Vaknieuws op je keywords, naar een staging-bestand |
 | inspire | `@inspire` | Content-inspiratie van Instagram, YouTube en je eigen creators, naar een staging-bestand |
 | ideate | `@ideate` | Maakt van de staging-bestanden content-ideeën en zet je selectie in de Inspiratiedatabase |
-| planner | `@planner maand`, `@planner week`, `@planner review` | Het maandplan in je Content-database in Notion: skelet, weekvulling, review |
+| planner | `@planner update`, `@planner maand`, `@planner week` | Haalt je geplaatste posts en cijfers op in je Content-database in Notion, kijkt terug op de maand, zet het skelet en vult de week |
 | content-creator | `@content` | Schrijft één post, vanuit een idee, een opdracht of een slot uit het maandplan |
 | repurpose | `@repurpose` | Haalt meerdere posts uit één stuk longform, ook voor een oogst-slot uit het maandplan |
+| voice | `@voice` | Leert van wat je zelf verandert aan de concepten en stelt aanpassingen van je Brand Voice Guide voor; draai hem in het project About Me Edits |
 
 ## Wat je nodig hebt
 

@@ -1,0 +1,78 @@
+# @planner update
+
+Lees dit bij `@planner update`. Update registreert wat er al geplaatst is: welke post, met welke tekst en welke cijfers, en bij welke regel in de Content-database hij hoort. Hij beslist niets over de planning en stelt geen vragen; twijfel zet hij klaar voor `@planner week` of de Content Creator.
+
+## 1. Ophalen
+
+**Welke periode.** Vanaf de datum in `Bijgewerkt op` van de meest recente regel met een URL tot vandaag. Is er nog geen enkele regel met een URL (de eerste keer), haal dan de hele geschiedenis op die de koppeling teruggeeft. Ververs daarnaast de cijfers van alle regels met `Cijfers = Jong`, ook als ze buiten de periode vallen.
+
+**Instagram** (de Instagram-koppeling, alleen zakelijke en creator-accounts). Haal de media van het account op met in de velden de link, de caption, het type en de cijfers, tot 100 per aanroep, en blader door tot de periode gedekt is:
+- per post: views, reach, likes, comments, saved, shares
+- bij een reel daarnaast: `ig_reels_avg_watch_time` en `ig_reels_video_view_total_time` (beide in milliseconden)
+- de skip rate (`reels_skip_rate`) komt niet mee in die aanroep; vraag hem per reel apart op bij de insights van die post
+Bij een carrousel haal je ook de slidetekst op als die er is (de tekst op de afbeeldingen komt niet mee in de API; laat dat veld dan leeg). Een reel heeft geen transcript in de API; vraag er niet om.
+
+**LinkedIn** (Apify, alleen als de klant LinkedIn in planner.md sectie 1 heeft of als er LinkedIn-regels in de database staan). Gebruik een scraper voor de posts van het eigen profiel of de eigen bedrijfspagina, met de link uit planner.md sectie 7 of uit de bestaande regels. Neem over wat de scraper teruggeeft aan tekst en cijfers; velden die LinkedIn niet heeft (bereik, opgeslagen, kijktijd) blijven leeg. Een run kost Apify-tegoed: haal alleen de periode op, niet de hele geschiedenis, behalve de eerste keer.
+
+**Omrekenen.** Kijktijd van milliseconden naar seconden (gemiddeld) en minuten (totaal), afgerond op hele getallen. Datum van plaatsing in Publicatie, zonder tijd.
+
+## 2. Koppelen
+
+Voor elke opgehaalde post die nog geen regel heeft (geen regel met dezelfde URL):
+
+1. **Kandidaten zoeken.** Open regels in de Content-database: Status Drafting, Review of Scheduled, hetzelfde platform, aangemaakt vóór de plaatsingsdatum van de post. Een post kan niet geplaatst zijn voordat het concept bestond; dat is de grens, geen aantal dagen.
+2. **Vergelijken.** Vergelijk de caption van de post met de Caption van de regel (bij Review) of met het concept in de pagina van de regel (bij Drafting en Scheduled). Kijk ook naar de Publicatie-datum van het slot.
+3. **Beslissen.**
+   - **Precies één kandidaat die duidelijk overeenkomt** (dezelfde kern, grotendeels dezelfde tekst): koppel. De regel krijgt URL, Publicatie (de echte plaatsingsdatum), Caption (de tekst zoals geplaatst), de cijfers, `Cijfers = Jong`, `Bijgewerkt op` vandaag en Status Published. Ga daarna naar stap 3 (paar sluiten).
+   - **Een caption die bijna gelijk is aan een post die al Published is**: een herplaatsing. Maak een nieuwe regel met Bron Hergebruik, Repurposed from naar de oorspronkelijke regel, Pillar overgenomen van het origineel, en verder als hieronder bij een eigen post.
+   - **Geen enkele open regel die past**: een eigen post. Maak een nieuwe regel: Naam = de eerste regel van de caption in een paar woorden, Status Published, Platform, Type Marketing, Publicatie, URL, Caption, de cijfers, Bron Eigen, `Cijfers = Jong`, `Bijgewerkt op` vandaag. Pillar laat je leeg, tenzij hij ondubbelzinnig uit de tekst blijkt; `@planner maand` vraagt de lege pillars in de terugblik.
+   - **Wel passende open regels, maar geen duidelijke match** (de caption lijkt op niets, of op meer dan één): koppel niet. Maak een nieuwe regel voor de post zoals bij een eigen post, maar zet in `Koppelen` de namen van de kandidaat-regels, en zet in `Koppelen` van elke kandidaat-regel de naam en datum van de post. `@planner week` of de Content Creator legt het voor.
+
+Volledige tekst in de pagina. Zet in de pagina van elke nieuwe of gekoppelde regel onder een kop `## Geplaatst` de volledige caption, en als die er is de slidetekst. Bestaat de kop al, laat de pagina dan met rust.
+
+## 3. Paar sluiten
+
+Alleen bij een koppeling aan een regel met een concept in de pagina (een kop `## Concept (AI)`, gezet door `@content` of `@repurpose`). Schrijf één bestand in `About Me/Review/`, met als naam `Post - JJJJ-MM-DD - [korte slug].md` (de plaatsingsdatum):
+
+```
+---
+soort: post
+platform: [platform]
+pillar: [pillar]
+geplaatst: JJJJ-MM-DD
+regel: [URL van de regel in de Content-database]
+post: [URL van de geplaatste post]
+---
+
+## Concept (AI)
+
+[het concept uit de pagina van de regel, letterlijk]
+
+## Definitief (eigen stem)
+
+[de caption zoals geplaatst, letterlijk]
+```
+
+Zet daarna in de pagina van de regel onder het concept de regel `Paar: About Me/Review/[bestandsnaam]`, zodat update het paar nooit twee keer schrijft. Is de geplaatste tekst gelijk aan het concept (niets herschreven), schrijf het paar dan toch: ook dat zegt iets.
+
+Is `About Me/Review/` niet bereikbaar, sla deze stap over en laat de regel zonder `Paar:`-regel; de volgende run met toegang pakt hem op.
+
+## 4. Cijfers afronden
+
+Een post blijft `Jong` zolang zijn cijfers nog bewegen. Vergelijk bij elke run de nieuwe cijfers met de vorige.
+- Stonden weergaven, likes, reacties, opgeslagen en gedeeld bij twee runs na elkaar (vrijwel) stil, zet dan `Cijfers = Afgerond`. Vrijwel stil: minder dan een procent groei op weergaven en geen nieuwe reacties.
+- LinkedIn-posts (Apify kost tegoed) gaan daarnaast uiterlijk vier weken na plaatsing op `Afgerond`.
+- Een afgeronde post haal je niet meer op.
+
+Bewaar de vorige stand niet in een apart veld: de stand in de regel en `Bijgewerkt op` zijn genoeg. Is de stand na een run gelijk aan de stand ervoor, noteer in Notities `stil sinds [datum]`; bij de tweede keer stil rond je af en haal je die notitie weg.
+
+## 5. Samenvatting
+
+Kort, in deze volgorde:
+- aantal nieuwe posts per platform
+- daarvan gekoppeld aan een concept, eigen, hergeplaatst
+- nog te koppelen (met de namen)
+- aantal paren in `About Me/Review/` dat klaarligt voor `@voice` in het project About Me Edits
+- wat er niet lukte (een platform niet gekoppeld, Apify zonder tegoed, map niet bereikbaar)
+
+Bij een ingeplande taak is dit de samenvatting van de taak. Stel geen vragen; wat aandacht vraagt staat in Notion en komt terug in `@planner week`.

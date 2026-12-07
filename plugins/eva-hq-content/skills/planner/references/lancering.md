@@ -10,7 +10,7 @@ Voordat je iets vraagt:
 
 - `Resources/Fundament/Lanceringen/`: staat er een briefing van een eerdere lancering van hetzelfde aanbod? Dan is het voorstel: dezelfde opzet met nieuwe datums. Speel de vorige briefing terug en vraag alleen de datums.
 - De Offer Snapshot van het aanbod in About Me (als die er is): naam, wat het is, of er een webinar of masterclass bij hoort.
-- De indextabel van het voorraadbestand: Launch-posts van eerder, zodat je weet of het aanbod al eens gelanceerd is en welke posts toen zijn gebruikt.
+- De Content-database: Published-regels met Pillar Launch, Launch-posts van eerder, zodat je weet of het aanbod al eens gelanceerd is en welke posts toen zijn gebruikt.
 
 Speel terug wat je vond, en vraag dan alleen wat je nog niet weet.
 
@@ -84,7 +84,7 @@ Bij de volgende lancering van hetzelfde aanbod is dit bestand het voorstel. Dat 
 
 ## 6. Opties per fase (voor `@planner week`)
 
-Bij een Launch-slot komen de opties niet uit oogst, hergebruik of inspiratie maar uit de fase in Notities. Geef ook hier het aantal opties uit planner.md met één aanrader. Bouw ze uit de briefing, de Offer Snapshot en, bij een herhaling, de Launch-posts uit de voorraad.
+Bij een Launch-slot komen de opties niet uit oogst, hergebruik of inspiratie maar uit de fase in Notities. Geef ook hier het aantal opties uit planner.md met één aanrader. Bouw ze uit de briefing, de Offer Snapshot en, bij een herhaling, de Launch-posts van toen uit de Content-database (Pillar Launch, Published), met hun cijfers.
 
 - **Tease**: het thema als eigen ervaring; een blik achter de schermen op iets dat nog niet af is; voor wie het wordt, zonder te zeggen wat het is.
 - **Event-uitnodiging**: één inzicht uit het event als voorproefje met de aanmeldlink; wie er wel en niet bij hoort; wat je na het event kunt dat je nu niet kunt.

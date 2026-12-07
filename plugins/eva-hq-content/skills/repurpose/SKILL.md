@@ -5,14 +5,14 @@ description: De repurpose-skill voor longform content. Neemt één ankerstuk (we
 
 # repurpose
 
-Repurpose-skill. Neemt één stuk longform (het anker) en rolt dat uit naar meerdere shortform-posts. Niet "maak dit korter", maar: welke losse inzichten, verhalen, quotes en standpunten zitten hierin die op zichzelf kunnen staan als post? Werkt in twee fasen: eerst extraheren en selecteren, daarna per gekozen fragment een concept schrijven zoals de Content Creator dat doet, met de gedeelde engine en de before/after-kern. De gebruiker herschrijft elk concept in de eigen stem; deze skill levert vertrekpunten, geen eindproducten.
+Repurpose-skill. Neemt één stuk longform (het anker) en rolt dat uit naar meerdere shortform-posts. Niet "maak dit korter", maar: welke losse inzichten, verhalen, quotes en standpunten zitten hierin die op zichzelf kunnen staan als post? Werkt in twee fasen: eerst extraheren en selecteren, daarna per gekozen fragment een concept schrijven zoals de Content Creator dat doet, met de gedeelde engine. Elk concept komt als regel in de Content-database in Notion; na het plaatsen sluit `@planner update` het before/after-paar. De gebruiker herschrijft elk concept in de eigen stem; deze skill levert vertrekpunten, geen eindproducten.
 
 De werkmap van je Content Manager is `Operations/Content/` in je hoofdmap; paden die met `Resources/` of `Output/` beginnen liggen daarin, ook als je deze skill vanuit een ander project draait.
 
 ## Verhouding tot de andere skills
 
 - `ideate` begint bij een topic en doet research. `repurpose` begint bij bestaand eigen materiaal en haalt er de post-waardige stukken uit. Andere denkstap, andere input.
-- `content-creator` werkt één idee uit. `repurpose` werkt meerdere fragmenten uit één anker uit, met dezelfde engine en hetzelfde opslagformat.
+- `content-creator` werkt één idee uit. `repurpose` werkt meerdere fragmenten uit één anker uit, met dezelfde engine en op dezelfde manier opgeslagen: een regel per post in de Content-database.
 - Deze skill schrijft en bewaart concepten (zelfstandig uit te voeren). Plaatsen of publiceren doet ze nooit; dat blijft altijd aan de gebruiker.
 
 ## Vereisten
@@ -31,14 +31,14 @@ Deze skill heeft geen eigen engine. Ze leest de engine-bestanden uit de map `con
    - de Brand Voice Guide uit About Me
    - het fundament in `Resources/Fundament/` van de werkmap van je Content Manager: `identiteit.md` (stem, villain, anti-visie, grondtoon) en `strategie.md` (pillars, mix)
    - de engine uit de content-creator skillmap (zie Vereisten)
-   - de eigen contentvoorbeelden per platform in `Resources/Input/06 - Contentvoorbeelden/[platform]/`. Staat daar een `_index.md` met alleen URL's (Instagram, LinkedIn), zoek die URL's dan op in `Resources/Input/12 - Bestaande voorraad.md` (herken het bestand aan de naam, ook bij een ander nummer) en lees daar de volledige tekst, slidetekst en transcript van die posts; bestanden met tekst (E-mail, Overig) lees je direct
+   - de eigen contentvoorbeelden per platform in `Resources/Input/06 - Contentvoorbeelden/[platform]/`. Staat daar een `_index.md` met alleen URL's (Instagram, LinkedIn), zoek die URL's dan op in de Content-database (filter op het veld URL) en lees de volledige tekst onder `## Geplaatst` in de pagina van die regel; bestanden met tekst (E-mail, Overig) lees je direct
    - het topic-pillars document in `Resources/Input/`
    - de klanttaal, gericht gezocht en niet alles gelezen: de databases Klanttaal en Story Vault van de systeempagina (via de regel `Systeempagina:` van de save-skill, volgens de matchregel). Vertaal het topic van de post naar de passende trefwoorden uit het schema van Klanttaal en filter daarop, eventueel ook op Soort (Pijn, Verlangen, Bezwaar, Vraag); zoek in de Story Vault gericht op wat bij het topic past. Staat Klanttaal niet op de systeempagina, zoek dan alleen in de Story Vault, zonder melding. Wil je bij een uitspraak meer context, open dan alleen de bron uit Vindplaats. Vraagt de gebruiker om dieper te zoeken, gebruik dan de bestaande indexen: de indextabel met trefwoorden in de README van de reeksen in het Bronarchief, en `_overzicht.md` en de bestanden in `Resources/Input/07 - Voice of the Customer/`; open alleen wat bij de vraag past. Gebruik de letterlijke woorden van klanten voor hooks, pijnpunten en verlangens, en verzin er geen bij
-3. **Output-map:** `Output/Content/` in de werkmap van je Content Manager. Maak de map aan als die nog niet bestaat.
+3. **Output-map voor het anker-overzicht:** `Output/Content/` in de werkmap van je Content Manager. Maak de map aan als die nog niet bestaat.
 
 ## Output
 
-- Per uitgewerkt fragment één before/after-bestand: `Output/Content/JJJJ-MM-DD-[korte-slug].md`, in hetzelfde format als de Content Creator, aangevuld met anker-metadata (zie stap 8).
+- Per uitgewerkt fragment één regel in de Content-database, met het concept in de pagina (zie stap 8).
 - Eén anker-overzicht: `Output/Content/JJJJ-MM-DD-anker-[slug].md`, met de bron, alle gevonden fragmenten en welke daarvan zijn uitgewerkt. Zo blijft traceerbaar wat er nog in het anker zit voor later.
 
 ## Jouw werkwijze
@@ -77,42 +77,29 @@ Lees vóór je begint `Resources/Fundament/werkwijze.md` in de werkmap van je Co
    - **Elk stuk staat los.** Een lezer die het anker nooit zag moet de post volledig begrijpen.
    - **De gekozen CTA.** Sluit af met de CTA uit de brief; bij geen CTA laat je het CTA-beat van het framework weg.
    - **Geen herhaling over de set.** Verschillende openingen, verschillende kernpunten, verschillende voorbeelden.
-8. **Presenteren en opslaan.** Presenteer de concepten per stuk, met per stuk in één regel uit welk fragment het komt. Sluit af met een kort overzicht: anker, aantal stukken, gebruikte invalshoeken. Sla elk stuk op als `Output/Content/JJJJ-MM-DD-[slug].md` in dit format:
+8. **Presenteren en opslaan.** Presenteer de concepten per stuk, met per stuk in één regel uit welk fragment het komt. Sluit af met een kort overzicht: anker, aantal stukken, gebruikte invalshoeken. Zet elk stuk als regel in de Content-database: bij een oogst-slot is het stuk voor dat slot de regel van het slot; elk ander stuk krijgt een nieuwe regel met Naam (de kern in een paar woorden), Platform, Pillar, Type Marketing, Bron Oogst en Status Drafting. Zet in de pagina:
 
    ```
-   ---
-   idee: [kern van het fragment in één zin]
    anker: [titel of bestandsnaam van het anker]
    anker-overzicht: [bestandsnaam van het anker-overzicht]
-   notion: [leeg, of de @save-URL als het fragment ook bewaard is]
-   slot: [URL van het oogst-slot in de Content-database, alleen bij het stuk dat voor dat slot is geschreven; anders leeg]
    topic: [topic uit het topic-pillars document]
-   pillar: [Authority, Connection, Vision, Embodiment of Launch]
    hook: [gekozen mechanisme, bijv. Reframe]
    cta: [gekozen CTA, of: geen]
    format: [gekozen format]
    framework: [gekozen framework]
-   platform: [platform]
-   datum: JJJJ-MM-DD
-   status: concept | definitief
-   ---
 
    ## Concept (AI)
 
    [het AI-concept uit stap 7]
-
-   ## Definitief (eigen voice)
-
-   [de herschreven versie, of: "nog te doen"]
    ```
 
-   Schrijf daarnaast het anker-overzicht `Output/Content/JJJJ-MM-DD-anker-[slug].md`: de bron (titel, herkomst, datum), de hoofdboodschap, alle gevonden fragmenten met hun labels, en per fragment de status (uitgewerkt naar [bestand], bewaard via @save, of onbenut).
+   Het concept blijft daar ongewijzigd staan; het is de "before" van het paar. Schrijf daarnaast het anker-overzicht `Output/Content/JJJJ-MM-DD-anker-[slug].md`: de bron (titel, herkomst, datum), de hoofdboodschap, alle gevonden fragmenten met hun labels, en per fragment de status (uitgewerkt naar [Naam van de regel], bewaard via @save, of onbenut).
 
-   **Slot bijwerken (alleen bij een oogst-slot).** Schrijf voor het stuk dat bij het slot hoort terug naar het Notion-item: `Bestand` = de bestandsnaam, `Status = ✍️ Drafting`. Komt de definitieve versie binnen (stap 9), zet dan `Status = 👀 Review` en de definitieve tekst in `Caption`. Extra stukken uit hetzelfde anker krijgen geen slot; die staan in `Output/Content/` en in het anker-overzicht, en kunnen bij een volgende weekvulling als optie terugkomen.
+   **Status bijwerken.** Elke regel met een concept staat op `✍️ Drafting`. Komt een definitieve versie binnen (stap 9), zet dan `Status = 👀 Review` en de definitieve tekst in `Caption`. De status Published zet `@planner update` zodra de post online staat.
 
    **Oogst-log bijwerken (stille stap).** Komt het anker uit een bestand in een map met een README die een indextabel met een oogst-log bevat (de Bronarchief-conventie), voeg dan bij het betreffende item één regel toe aan dat oogst-log: datum, aantal uitgewerkte stukken, de invalshoeken in een paar woorden, en de bestandsnaam van het anker-overzicht. Het oogst-log is een logboek, geen afvinkstatus: laat bestaande regels staan; meerdere oogsten per item is normaal en betekent nooit dat een item "op" is. Is het anker geplakte tekst of een URL, of staat er geen README met indextabel in de map van het anker: sla deze stap zonder melding over. Stel de gebruiker hier nooit een vraag over.
-9. **Herschrijven op eigen tempo.** Nodig de gebruiker uit de concepten te herschrijven in de eigen stem; dit is de kern van het systeem. Dat hoeft niet nu en niet alles tegelijk: elk stuk houdt `status: concept` tot de definitieve versie binnen is. Komt een herschreven versie later binnen (in deze of een volgende sessie), zet die dan in het juiste bestand en werk de status bij.
-10. **Afsluiten.** Meld welke bestanden er staan, welke stukken nog herschreven moeten worden, en wat er onbenut in het anker-overzicht achterblijft. Is er een oogst-log in een reeks-README bijgewerkt, noem dat in één regel. Het inplannen of plaatsen van de posts valt buiten deze skill.
+9. **Herschrijven op eigen tempo.** Nodig de gebruiker uit de concepten te herschrijven in de eigen stem; dit is de kern van het systeem. Dat hoeft niet nu en niet alles tegelijk, en het mag ook pas bij het plaatsen: `@planner update` haalt de tekst zoals geplaatst op en sluit daarmee het paar. Komt een herschreven versie hier binnen, zet die in `Caption` van de juiste regel en zet hem op Review.
+10. **Afsluiten.** Meld welke regels er in de Content-database staan (met links), welke stukken nog herschreven moeten worden, en wat er onbenut in het anker-overzicht achterblijft. Is er een oogst-log in een reeks-README bijgewerkt, noem dat in één regel. Het inplannen of plaatsen van de posts valt buiten deze skill.
 
 ## Foutafhandeling
 
@@ -124,11 +111,13 @@ Lees vóór je begint `Resources/Fundament/werkwijze.md` in de werkmap van je Co
 - **Platform-voorbeelden ontbreken**: meld dat je voor de toon terugvalt op de brand voice.
 - **@save niet beschikbaar of Notion niet ingericht**: sla de niet-gekozen fragmenten niet in Notion op; ze staan hoe dan ook in het anker-overzicht en blijven zo vindbaar.
 - **Reeks-README niet gevonden of niet schrijfbaar**: sla de oogst-log-stap stil over; het anker-overzicht bevat dezelfde informatie.
-- **Gebruiker herschrijft (nog) niet**: sla op met alleen het concept en `status: concept`, noteer "nog te doen" bij de definitieve versie.
+- **Schrijven naar de Content-database faalt**: geef de concepten volledig in de chat, meld dat ze niet in Notion staan, en bied aan het opnieuw te proberen. Zonder concept in de regel kan `@planner update` later geen paar sluiten.
+- **Gebruiker herschrijft (nog) niet**: laat de regels op Drafting staan.
 - **Oogst-slot niet gevonden, niet op Scheduled, of het bestand uit de Notities bestaat niet**: meld het en verwijs naar `@planner week` (slot) of naar de reeks-README in het Bronarchief (bestand); bied aan het anker dan handmatig aan te wijzen.
-- **Terugschrijven naar het slot faalt**: meld dat het bestand wel lokaal staat maar het slot niet is bijgewerkt, en geef de slot-URL.
+- **Terugschrijven naar het slot faalt**: geef het concept in de chat en de slot-URL, zodat de gebruiker het zelf kan zetten.
 
 ---
 
 *Versie 19-07-2026: oogst-log toegevoegd (Bronarchief-koppeling). Werkt onveranderd voor ankers zonder Bronarchief.*
 *Versie 30-09-2026: route C "uit het maandplan": een oogst-slot van @planner als anker, met terugschrijven van Bestand, Drafting en Review naar het slot. Geen ID's in deze skill; de Content-database komt van de systeempagina uit de save-skill (regel `Systeempagina:`), op naam.*
+*Versie 08-12-2026: concepten als regel in de Content-database in plaats van before/after-bestanden in `Output/Content/` (het anker-overzicht blijft daar); `@planner update` sluit het paar; eigen voorbeeldposts uit de Content-database.*

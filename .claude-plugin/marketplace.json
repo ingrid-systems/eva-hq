@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "EVA HQ van Ingrid Staal: per module een plugin met de skills van die module.",
-    "version": "1.5.1",
+    "version": "1.6.0",
     "pluginRoot": "./plugins"
   },
   "plugins": [
@@ -31,8 +31,8 @@
     {
       "name": "eva-hq-content",
       "source": "./plugins/eva-hq-content",
-      "description": "Het contentsysteem van EVA HQ (Content Creation): briefing, inspire, ideate, content-creator, repurpose en planner. In 1x toevoegen; werkt samen met je eigen save-skill.",
-      "version": "0.1.5",
+      "description": "Het contentsysteem van EVA HQ (Content Creation): briefing, inspire, ideate, content-creator, repurpose, planner en voice. In 1x toevoegen; werkt samen met je eigen save-skill.",
+      "version": "0.2.0",
       "author": {
         "name": "Ingrid Staal"
       },
@@ -113,7 +113,7 @@
       "name": "eva-hq-extra",
       "source": "./plugins/eva-hq-extra",
       "description": "Extra van EVA HQ: @indexeer houdt je Bronarchief bij (indextabel, distillaat per reeks) en zet bij reeksen met klanttaal de uitspraken van klanten uit nieuwe calls in je database Klanttaal. Werkt samen met je eigen save-skill.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": {
         "name": "Ingrid Staal"
       },

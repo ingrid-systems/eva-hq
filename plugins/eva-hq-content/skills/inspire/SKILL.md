@@ -14,8 +14,8 @@ De werkmap van je Content Manager is `Operations/Content/` in je hoofdmap; paden
 
 Lees uit `Resources/Input/` van de werkmap van je Content Manager (de les "Je content map inrichten"). Herken de bestanden aan hun naam, ook als het nummer ervoor afwijkt:
 
-- `11 - Inspire zoektermen.md` — Instagram-hashtags en YouTube-zoektermen. Ontbreekt het bestand of is het leeg: meld dat er geen zoektermen zijn en vraag de gebruiker ze aan te leveren. Verzin zelf geen zoektermen.
-- `09 - Inspirerende creators.md` — creators in de vorm `- [Naam] - [platform]: [URL]`.
+- `11 - Inspire zoektermen.md` - Instagram-hashtags en YouTube-zoektermen. Ontbreekt het bestand of is het leeg: meld dat er geen zoektermen zijn en vraag de gebruiker ze aan te leveren. Verzin zelf geen zoektermen.
+- `09 - Inspirerende creators.md` - creators in de vorm `- [Naam] - [platform]: [URL]`.
 
 Chat-overrides hebben voorrang op de bestanden:
 - `@inspire "term1" "term2"` → gebruik alleen deze zoektermen voor deel A.
@@ -32,13 +32,13 @@ Maak de map `Output/Inspiratie-staging/` aan als die niet bestaat. Bestaat het d
 
 Format van het staging-bestand:
 ```
-# Inspire — JJJJ-MM-DD
+# Inspire - JJJJ-MM-DD
 
 ## Zoektermen-scan
 [per item: hook/titel | type | engagement | link | 1 regel waarom het werkt]
 
 ## Creator-scan
-### [Creator] — [platform]
+### [Creator] - [platform]
 [per post: hook | format | engagement | link]
 ```
 
@@ -52,7 +52,7 @@ Lees vóór je begint `Resources/Fundament/werkwijze.md` in de werkmap van je Co
 
 ## Procedure
 
-### Deel A — Zoektermen-scan
+### Deel A - Zoektermen-scan
 
 Draait altijd, tenzij de chat-override `creators` is gebruikt. Gebruik alle hashtags uit bestand 11 (of de chat-override) in één Instagram-call, met 10 resultaten per hashtag: één actor-start en zo min mogelijk posts.
 
@@ -73,7 +73,7 @@ Draait altijd, tenzij de chat-override `creators` is gebruikt. Gebruik alle hash
 4. Laat posts vallen waarvan de URL al in de dedupe-set staat.
 5. Bepaal per overgebleven item het format, de hook (eerste regel/titel) en de engagement. Schrijf onder `## Zoektermen-scan`.
 
-### Deel B — Creator-scan
+### Deel B - Creator-scan
 
 Voorwaarde: draai dit deel alleen als `Resources/Input/09 - Inspirerende creators.md` bestaat en minstens één creator-regel bevat. Anders: sla deel B over en meld in één regel in de chat dat er nog geen creators in bestand 09 staan, zodat de gebruiker ze kan toevoegen.
 
@@ -82,9 +82,9 @@ Scrape incrementeel: per creator alleen posts die nieuwer zijn dan de vorige run
 Voer het zware werk uit in subagents zodat de hoofdcontext schoon blijft. Per creator uit bestand 09, op basis van het platform in de regel. Eerste run voor een creator (geen entry in `_creator-state.json`): nieuwste 15 tot 25 posts als basislijn. Vervolgrun: alleen posts nieuwer dan `laatste_post_timestamp`, dedupe op shortCode/URL, begrens op 25 nieuwe posts. Is die grens geraakt, meld dan bij die creator dat er mogelijk meer nieuwe posts waren en dat de oudste daarvan niet zijn meegenomen.
 
 1. Scrape, per platform met de bijbehorende actor. Vul altijd het limietveld met de naam die hier staat, anders scrapet de actor onbeperkt:
-   - **Instagram** — `apify/instagram-scraper`: `{ "directUrls": ["<profiel-URL>"], "resultsType": "posts", "resultsLimit": 25 }`. Voeg bij een vervolgrun `"onlyPostsNewerThan": "<laatste_post_timestamp>"` toe, zodat de actor alleen nieuwere posts ophaalt. Filter daarna alsnog op `timestamp` nieuwer dan `laatste_post_timestamp`; vastgepinde posts kunnen ondanks het filter meekomen. Haal daarna per reel de on-screen hook op via OCR: `zen-studio/google-lens-ocr` met `{ "imageUrl": "<displayUrl>", "language": "<taal van de creator, bv. en of nl>", "outputDetail": "text_only" }`, in batches van maximaal 10, binnen de subagent.
-   - **LinkedIn** — `supreme_coder/linkedin-post`: `{ "urls": ["<profiel- of bedrijfs-URL>"], "limitPerSource": 25 }`. Het limietveld heet `limitPerSource`, niet `maxPosts`; met een verkeerde naam of leeg veld haalt de actor de volledige profielgeschiedenis op (kan honderden posts zijn). Bij een vervolgrun: voeg `"scrapeUntil": "<laatste_post_timestamp>"` toe, zodat de actor alleen nieuwere posts ophaalt in plaats van alles op te halen en achteraf te filteren. Filter daarna alsnog op `postedAtISO` nieuwer dan `laatste_post_timestamp`. De volledige `text` is de hook, geen OCR.
-   - **YouTube** — `streamers/youtube-scraper`: `{ "startUrls": [{ "url": "<kanaal-URL>" }], "sortVideosBy": "NEWEST", "maxResults": 25, "downloadSubtitles": false }`. Voeg bij een vervolgrun `"oldestPostDate": "<laatste_post_timestamp>"` toe om alleen nieuwere video's te halen. `title` en de omschrijving (`text`) zijn de hook, geen OCR. Transcript komt pas in @ideate op de keepers.
+   - **Instagram** - `apify/instagram-scraper`: `{ "directUrls": ["<profiel-URL>"], "resultsType": "posts", "resultsLimit": 25 }`. Voeg bij een vervolgrun `"onlyPostsNewerThan": "<laatste_post_timestamp>"` toe, zodat de actor alleen nieuwere posts ophaalt. Filter daarna alsnog op `timestamp` nieuwer dan `laatste_post_timestamp`; vastgepinde posts kunnen ondanks het filter meekomen. Haal daarna per reel de on-screen hook op via OCR: `zen-studio/google-lens-ocr` met `{ "imageUrl": "<displayUrl>", "language": "<taal van de creator, bv. en of nl>", "outputDetail": "text_only" }`, in batches van maximaal 10, binnen de subagent.
+   - **LinkedIn** - `supreme_coder/linkedin-post`: `{ "urls": ["<profiel- of bedrijfs-URL>"], "limitPerSource": 25 }`. Het limietveld heet `limitPerSource`, niet `maxPosts`; met een verkeerde naam of leeg veld haalt de actor de volledige profielgeschiedenis op (kan honderden posts zijn). Bij een vervolgrun: voeg `"scrapeUntil": "<laatste_post_timestamp>"` toe, zodat de actor alleen nieuwere posts ophaalt in plaats van alles op te halen en achteraf te filteren. Filter daarna alsnog op `postedAtISO` nieuwer dan `laatste_post_timestamp`. De volledige `text` is de hook, geen OCR.
+   - **YouTube** - `streamers/youtube-scraper`: `{ "startUrls": [{ "url": "<kanaal-URL>" }], "sortVideosBy": "NEWEST", "maxResults": 25, "downloadSubtitles": false }`. Voeg bij een vervolgrun `"oldestPostDate": "<laatste_post_timestamp>"` toe om alleen nieuwere video's te halen. `title` en de omschrijving (`text`) zijn de hook, geen OCR. Transcript komt pas in @ideate op de keepers.
 2. Retry: posts die niet binnenkomen opnieuw ophalen, maximaal twee pogingen per post. Log in het staging-bestand wat na twee pogingen ontbreekt.
 3. De subagent retourneert compact (per post: shortCode/URL, type, engagement, hook, datum), geen ruwe JSON.
 4. Update `_creator-state.json`: zet `laatste_post_timestamp` voor deze creator op de timestamp van de nieuwste opgehaalde post.

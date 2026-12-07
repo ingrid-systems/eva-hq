@@ -1,6 +1,6 @@
 ---
 name: indexeer
-description: De indexeer-skill voor het Bronarchief. Zet in één run een reeks (podcast, programma of training, webinars en Q&A's) helemaal goed: reekstype detecteren, mappen en README's opzetten of aanvullen (inclusief de hoofdindex), transcripten lezen en de indextabel vullen met kern, trefwoorden, metadata en status, en het REEKS.md-distillaat opbouwen of bijwerken. Haalt bij reeksen met klanttaal de letterlijke uitspraken van klanten uit nieuwe calls en zet ze in de Notion-database Klanttaal. Ook een nieuwe reeks toevoegen aan een bestaand Bronarchief loopt via deze skill. Optioneel ververst de skill de Notion-spiegel voor teamgebruik. TRIGGERS op @indexeer, "indexeer deze reeks", "indexeer mijn bronarchief", "werk de index bij", "werk het distillaat bij", "voeg een reeks toe aan mijn bronarchief", "zet deze transcripten in de index", "deze aflevering is er nieuw bij", of elke vraag om een reeks in het Bronarchief te indexeren, bij te werken of toe te voegen.
+description: De indexeer-skill voor het Bronarchief. Zet in één run een reeks (podcast, programma of training, webinars en Q&A's, of een geschreven reeks zoals een nieuwsbrief of blog) helemaal goed: reekstype detecteren, mappen en README's opzetten of aanvullen (inclusief de hoofdindex), transcripten lezen en de indextabel vullen met kern, trefwoorden, metadata en status, en het REEKS.md-distillaat opbouwen of bijwerken. Haalt bij reeksen met klanttaal de letterlijke uitspraken van klanten uit nieuwe calls en zet ze in de Notion-database Klanttaal. Ook een nieuwe reeks toevoegen aan een bestaand Bronarchief loopt via deze skill. Optioneel ververst de skill de Notion-spiegel voor teamgebruik. TRIGGERS op @indexeer, "indexeer deze reeks", "indexeer mijn bronarchief", "werk de index bij", "werk het distillaat bij", "voeg een reeks toe aan mijn bronarchief", "zet deze transcripten in de index", "deze aflevering is er nieuw bij", of elke vraag om een reeks in het Bronarchief te indexeren, bij te werken of toe te voegen.
 ---
 
 # indexeer
@@ -37,6 +37,7 @@ Detecteer het reekstype en kies het bijbehorende sjabloon:
 - **Podcast**: nummer, titel, bestand, publicatiedatum, gast, kern, trefwoorden, status, oogst-log
 - **Programma of training**: module- en lesnummer, titel, bestand, kern, trefwoorden, status, oogst-log
 - **Webinars en Q&A's**: datum, titel of aanleiding, bestand, kern, trefwoorden, status, oogst-log
+- **Geschreven reeks** (nieuwsbrief, blog, artikelen): datum, titel, bestand, kern, trefwoorden, status, oogst-log. Hier is het bestand de tekst zelf in plaats van een transcript; lees "transcript" in de rest van deze skill als "tekst". De status "transcript nodig" heet bij deze soort "tekst nodig", en `@transcribe` is hier niet de oplossing: de tekst moet als bestand in de reeks-map komen.
 
 Semantiek van de drie vaste kolommen:
 
@@ -94,3 +95,5 @@ Voor teamgebruik kan de skill de reeks-indexen spiegelen naar Notion. Spelregels
 ---
 
 *Versie 11-11-2026: in de plugin eva-hq-extra; klanttaal oogsten naar de database Klanttaal; Notion-spiegel via de systeempagina. Eerste klantversie: 19-07-2026.*
+
+*Versie 08-12-2026: vierde reekstype, geschreven reeks (nieuwsbrief, blog, artikelen), zodat geschreven longform als oogst in het maandplan van @planner kan komen.*

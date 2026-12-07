@@ -14,7 +14,7 @@ De werkmap van je Content Manager is `Operations/Content/` in je hoofdmap; paden
 
 Lees uit `Resources/Input/` van de werkmap van je Content Manager (de les "Je content map inrichten"). Herken het bestand aan zijn naam, ook als het nummer ervoor afwijkt:
 
-- `10 - Briefing keywords.md` — vakinhoudelijke keywords (komma-gescheiden of bullets). Ontbreekt het bestand of is het leeg: meld dat er geen keywords zijn en vraag de gebruiker ze aan te leveren. Verzin zelf geen keywords.
+- `10 - Briefing keywords.md` - vakinhoudelijke keywords (komma-gescheiden of bullets). Ontbreekt het bestand of is het leeg: meld dat er geen keywords zijn en vraag de gebruiker ze aan te leveren. Verzin zelf geen keywords.
 
 Chat-overrides hebben voorrang:
 - `@briefing "term1" "term2"` → gebruik alleen deze keywords.
@@ -38,7 +38,7 @@ Maak de map `Output/Inspiratie-staging/` aan als die niet bestaat. Bestaat het d
 
 Format van het staging-bestand:
 ```
-# Briefing — JJJJ-MM-DD
+# Briefing - JJJJ-MM-DD
 Keywords: [...]
 Bronnen: [...]
 
