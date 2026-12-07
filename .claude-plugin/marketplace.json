@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "EVA HQ van Ingrid Staal: per module een plugin met de skills van die module.",
-    "version": "1.6.0",
+    "version": "1.6.1",
     "pluginRoot": "./plugins"
   },
   "plugins": [
@@ -88,8 +88,8 @@
     {
       "name": "eva-hq-assistants",
       "source": "./plugins/eva-hq-assistants",
-      "description": "De assistenten van EVA HQ (module HQ Assistants). Nu: de Salespage Assistant (LOES AI B*tch, partnerskill van Marloes), die je Ideale Salespagina blok voor blok schrijft op basis van je Offer Snapshot, je Ideale Klant Profiel en je Brand Voice Guide uit About Me. De vragen en schrijfinstructies per blok komen live van de server van Marloes. En de Funnel Assistant, die de mailreeks van een funnel mail voor mail schrijft volgens een funnelblauwdruk uit je eigen map. En de Boris Assistant (partnerskill van Boris Vreeswijk, Oh My Funnel), die zijn weggeverfunnel en zijn welkomstfunnel schrijft: de mails na je weggever of na de aankoop van je instapaanbod.",
-      "version": "0.3.0",
+      "description": "De assistenten van EVA HQ (HQ Assistants). De Salespage Assistant (LOES AI B*tch, partnerskill van Marloes) schrijft je salespagina blok voor blok vanuit About Me. De Funnel Assistant schrijft de mailreeks van een funnel volgens je eigen funnelblauwdruk. De Boris Assistant (partnerskill van Boris Vreeswijk, Oh My Funnel) schrijft je welkomstreeks of Click Me Baby-reeks. Alle drie schrijven in je eigen stem en zetten het resultaat na akkoord op de juiste plek.",
+      "version": "0.3.1",
       "author": {
         "name": "Ingrid Staal"
       },
