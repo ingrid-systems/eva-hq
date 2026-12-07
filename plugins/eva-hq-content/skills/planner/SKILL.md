@@ -52,7 +52,7 @@ Doe dit één keer, en alleen wat nog ontbreekt. Controleer eerst, want de klant
    - `Bijgewerkt op` date
    - `Niet hergebruiken` checkbox
    - `Koppelen` text (leeg, of de kandidaten als een post nog gekoppeld moet worden)
-   - `Repurposed from` relation naar dezelfde database, tweezijdig, met als tegenhanger `Hergeplaatst als`. Bestaat `Repurposed from` al als eenzijdige relatie, maak hem tweezijdig.
+   - `Repurposed from` relation naar dezelfde database, tweezijdig, met als tegenhanger `Hergeplaatst als`. Bestaat `Repurposed from` al als eenzijdige relatie, kijk dan eerst of er regels zijn waarin hij is ingevuld. Maak hem daarna tweezijdig en controleer welk veld nu de bestaande koppelingen bevat. Staan ze onder `Hergeplaatst als`, wissel dan de namen van de twee velden om, zodat de bestaande koppelingen onder `Repurposed from` blijven staan.
 2. Maand en week: bestaat `planner.md`? Nee: stop, verwijs naar de les 'Je planner-profiel'. Update werkt zonder.
 3. Staat de URL van de Content-database in planner.md sectie 7 (regel `Maandplan:`)? Nee: schrijf hem erin en zeg dat je dat gedaan hebt.
 4. Is er een kalenderweergave op Publicatie? Nee: maak de weergave "Planning kalender" aan (calendar by Publicatie, toon Naam, Platform, Status). Zeg één keer dat de klant de kalender in Notion zelf op "week" kan zetten; dat kan de koppeling niet instellen.
@@ -133,3 +133,5 @@ Update mag alles zonder akkoord: hij haalt op en registreert wat er al gebeurd i
 - Een lancering in de etalage zonder datum of aanbod: doe de briefing niet op aannames, vraag de vier feiten en plan pas daarna.
 
 *Versie 08-12-2026: @planner update (geplaatste posts, cijfers en paren in Notion en About Me/Review/) vervangt @planner review; de terugblik zit in @planner maand; update en maand kunnen als ingeplande taak draaien; hergebruik uit de Content-database in plaats van het voorraadbestand; oogst kijkt naar de Oogst-log; zoeken via filters op velden.*
+
+*Versie 08-12-2026 (0.2.1): bij het tweezijdig maken van Repurposed from blijven bestaande koppelingen onder Repurposed from staan.*
