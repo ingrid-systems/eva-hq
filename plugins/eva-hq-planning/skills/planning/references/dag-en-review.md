@@ -15,8 +15,8 @@ Door de week komen er taken bij: een to-do via @save, een mail met het label, de
 ### Wat je leest
 
 - Taken met Do-datum vandaag en Status Gepland of Bezig (via de weergave Deze week of Planbord · gepland).
-- Open taken met een Do-datum vóór vandaag, Status Gepland of Bezig: de blijvers (via Planbord · blijven liggen als die weergave bestaat).
-- Taken in de Inbox die zijn aangemaakt na de laatste weekplanning (de datum staat in MEMORY.md van de werkmap; created_time van Notion): de nieuwkomers. Wat ouder is blijft voor de weekplanning, anders herkauwt de dagstart elke ochtend de hele Inbox. Nieuwkomers die bij een eerdere dagstart vandaag al zijn voorgelegd en bewust zijn blijven liggen, sla je over.
+- Open taken met een Do-datum vóór vandaag, Status Gepland of Bezig: de blijvers (via Planbord · blijven liggen als die weergave bestaat). Een Check-taak (Naam begint met "Check:") is geen blijver: hij hoefde alleen gezien te worden. Noem de checks van vóór vandaag in één regel en zet ze na akkoord op Klaar.
+- Gewone taken in de Inbox (Soort Los of leeg; sjablonen tellen niet) die zijn aangemaakt na de laatste weekplanning (de datum staat in MEMORY.md van de werkmap; created_time van Notion): de nieuwkomers. Wat ouder is blijft voor de weekplanning, anders herkauwt de dagstart elke ochtend de hele Inbox. Nieuwkomers die bij een eerdere dagstart vandaag al zijn voorgelegd en bewust zijn blijven liggen, sla je over.
 - De weekindelingsagenda en de werk-agenda's voor vandaag: welke blokken er zijn, welke afspraken erin vallen, hoeveel ruimte er dus echt is. Draai je later op de dag, dan tellen alleen de blokken die nog komen; wat voorbij is heeft geen ruimte meer.
 - planning.md sectie 3 (grens klein taakje, maximale vulling) en sectie 4 (voorkeuren).
 
@@ -36,7 +36,7 @@ Eén bericht, in deze volgorde:
 
 ### Wat je schrijft na akkoord
 
-Alleen de Do-datum van de blijvers die de klant verschuift, Status Inbox voor wat terug naar de Inbox gaat (de Do-datum maak je dan leeg), en Do-datum plus Status Gepland voor de nieuwkomers die de klant inplant. Wat de klant laat liggen blijft Inbox. Zet in MEMORY.md van de werkmap één regel met datum, tijd en het anker ("dagstart 2026-11-03 09:10 · anker: offerte Jansen"); de volgende aanroep rekent vanaf dat moment. Het anker krijgt geen apart veld: het staat in het bericht. Niets schuift vanzelf door; een blijver waar de klant niets over zegt, blijft staan waar hij staat en komt morgen opnieuw in Blijven liggen. Buiten de dagstart om blijft het planbord de snelle route voor een losse taak: de Inbox daar heeft Vandaag, Kies dag en Weg.
+Alleen de Do-datum van de blijvers die de klant verschuift, Status Inbox voor wat terug naar de Inbox gaat (de Do-datum maak je dan leeg), Do-datum plus Status Gepland voor de nieuwkomers die de klant inplant, en Status Klaar voor de checks van vóór vandaag. Wat de klant laat liggen blijft Inbox. Zet in MEMORY.md van de werkmap één regel met datum, tijd en het anker ("dagstart 2026-11-03 09:10 · anker: offerte Jansen"); de volgende aanroep rekent vanaf dat moment. Het anker krijgt geen apart veld: het staat in het bericht. Niets schuift vanzelf door; een blijver waar de klant niets over zegt, blijft staan waar hij staat en komt morgen opnieuw in Blijven liggen. Buiten de dagstart om blijft het planbord de snelle route voor een losse taak: de Inbox daar heeft Vandaag, Kies dag en Weg.
 
 ## Weekreview (`@planning review`)
 
@@ -45,9 +45,9 @@ Aan het eind van de week, vóór de volgende weekplanning. Doel: afsluiten wat a
 ### Wat je leest
 
 - Taken met Status Klaar en een Do-datum in de afgelopen week: wat gedaan is.
-- Taken met Status Gepland of Bezig en een Do-datum in de afgelopen week: wat niet gedaan is.
+- Taken met Status Gepland of Bezig en een Do-datum in de afgelopen week: wat niet gedaan is. Check-taken tellen hier niet mee; staan er nog open, zet ze na akkoord op Klaar.
 - Taken met Status Wacht: met het veld Wacht op.
-- Open taken (Inbox, Gepland, Bezig) die langer open staan dan de horizon in weken uit planning.md sectie 3, gerekend met de created_time van Notion: de lang-openstaanders. Staat er in sectie 4 een eigen termijn voor, gebruik die. Verzin geen eigen termijn.
+- Gewone taken (Soort Los of leeg) met Status Inbox, Gepland of Bezig, zonder Do-datum of met een Do-datum vóór vandaag, die langer open staan dan de horizon in weken uit planning.md sectie 3, gerekend met de created_time van Notion: de lang-openstaanders. Een taak met een Do-datum vanaf vandaag staat gewoon gepland en hoort hier niet bij, ook niet als hij lang geleden is aangemaakt (dat geldt voor draaiboekstappen die ver vooruit zijn uitgerold). Sjablonen tellen nooit mee. Staat er in sectie 4 een eigen termijn voor, gebruik die. Verzin geen eigen termijn.
 - Deadlines in de komende twee weken (Planbord · deadlines, of een query op Deadline).
 - De werk-agenda's voor de komende twee weken, per agenda per week: wat komt eraan, en horen daar draaiboekstappen bij die nog niet zijn uitgerold (dan doet de volgende weekplanning dat, zeg het alleen).
 
@@ -62,4 +62,4 @@ Eén bericht, in deze volgorde:
 
 ### Wat je schrijft na akkoord
 
-Statuswijzigingen (Vervallen, Inbox, Wacht) en Do-datums voor wat mee naar volgende week gaat. Nieuwe taken uit de Wacht op-stap gaan naar de Inbox. Zet in MEMORY.md van de werkmap één regel met datum: "weekreview week X gedaan, n klaar van m, k vervallen". Ga daarna door met `@planning week` voor de komende week, tenzij de klant dat op het vaste moment in het weekplanningsblok wil doen.
+Statuswijzigingen (Vervallen, Inbox, Wacht, en Klaar voor open Check-taken) en Do-datums voor wat mee naar volgende week gaat. Nieuwe taken uit de Wacht op-stap gaan naar de Inbox. Zet in MEMORY.md van de werkmap één regel met datum: "weekreview week X gedaan, n klaar van m, k vervallen". Ga daarna door met `@planning week` voor de komende week, tenzij de klant dat op het vaste moment in het weekplanningsblok wil doen.

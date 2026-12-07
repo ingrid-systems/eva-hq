@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "EVA HQ van Ingrid Staal: per module een plugin met de skills van die module.",
-    "version": "1.5.0",
+    "version": "1.5.1",
     "pluginRoot": "./plugins"
   },
   "plugins": [
@@ -51,7 +51,7 @@
       "name": "eva-hq-planning",
       "source": "./plugins/eva-hq-planning",
       "description": "De Personal Assistant van EVA HQ (Planning, agenda en to-do's): @planning plant je week en je dag vanuit de database Taken in Notion en je Google-agenda's. Week, dag en review. Werkt samen met je eigen save-skill en planning.md uit de voorbereidingslessen.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": {
         "name": "Ingrid Staal"
       },

@@ -9,30 +9,37 @@ Hoort bij stap 2 van `@planning week`. Sjablonen staan in Taken met Soort Terugk
 - Do-datum: de berekende datum (zie hieronder)
 - Status: Gepland. De datum volgt uit een regel die de klant zelf heeft vastgelegd, dus hier is geen akkoord voor nodig; in stap 4 kan de taak na akkoord nog binnen de week schuiven
 - Duur, Energie: overnemen van het sjabloon
-- Deadline: bij een draaiboekstap vooraf de datum van het agenda-item; bij een terugkerende taak alleen als het sjabloon een Deadline-regel heeft
+- Deadline: bij een draaiboekstap vooraf de datum van het agenda-item; bij een terugkerende taak geen; een Check-taak krijgt nooit een Deadline
 - Sjabloon: relatie naar het sjabloon
 - Agenda-item: de link van het agenda-item (alleen draaiboekstappen)
-- Naam begint met "Check:" als Loopt automatisch aan staat
+- Naam begint met "Check:" als Loopt automatisch aan staat. Zo'n Check-taak hoeft alleen gezien te worden: de dagstart en de weekreview zetten hem na akkoord op Klaar zodra zijn dag voorbij is, zodat hij nooit als blijver of als niet gedaan terugkomt
 
 ## Terugkerende taken
 
 Lees de weergave "Terugkerend en draaiboeken" en pak de sjablonen met Soort Terugkerend. Per sjabloon bepaal je of hij in de gekozen week valt:
 
+Het veld Eerste keer is de datum waarop de taak de eerstvolgende keer valt (ingevuld in de les "Wat terugkomt"). Die datum is het startpunt van het ritme. Een leeg Interval is 1.
+
 | Eenheid | Valt in de week als |
 |---|---|
-| Dag | elke werkdag van de week (of de Dagen die zijn aangevinkt); Interval 2 = om de dag |
-| Week | de week past in het Interval, gerekend vanaf de laatst uitgerolde taak van dit sjabloon (of vanaf deze week als er nog geen is); op de aangevinkte Dagen, anders de eerste werkdag |
-| Maand | de dag van de maand die het sjabloon noemt valt in deze week; zonder dag: de eerste werkdag van de maand; Interval 3 = elk kwartaal |
-| Laatste werkdag van de maand | de laatste werkdag van de maand valt in deze week |
-| Jaar | de datum van het sjabloon valt in deze week |
+| Dag | elke werkdag van de week, of alleen de aangevinkte Dagen; bij Interval 2 of meer: om de zoveel werkdagen, gerekend vanaf Eerste keer |
+| Week | de week ligt een veelvoud van Interval weken na de week van Eerste keer; op de aangevinkte Dagen, anders op de weekdag van Eerste keer, anders op de eerste werkdag |
+| Maand | de maand ligt een veelvoud van Interval maanden na de maand van Eerste keer, en de dag van de maand van Eerste keer valt in deze week (Interval 3 = elk kwartaal) |
+| Laatste werkdag van de maand | de maand ligt een veelvoud van Interval maanden na de maand van Eerste keer, en de laatste werkdag van die maand valt in deze week |
+| Jaar | dag en maand van Eerste keer vallen in deze week, in een jaar dat een veelvoud van Interval jaren na het jaar van Eerste keer ligt |
+
+- Ligt Eerste keer na de gekozen week, rol dan nog niets uit.
+- Bestaat de dag van de maand niet (de 31e in een maand van 30 dagen), neem dan de laatste dag van die maand.
+- Valt de datum in het weekend of op een dag die in de weekindelingsagenda helemaal Niet werken is, neem dan de werkdag ervoor.
+- Is Eerste keer leeg, gebruik dan de Do-datum van de laatst uitgerolde taak van dit sjabloon als startpunt. Is die er ook niet: Dag, Week en Laatste werkdag van de maand met Interval 1 rekenen vanaf deze week, Maand met Interval 1 valt op de eerste werkdag van de maand, en de rest (Maand of Laatste werkdag met een Interval groter dan 1, en Jaar) rol je niet uit. Noem zo'n sjabloon in het overzicht met de vraag wanneer hij de eerstvolgende keer valt, en vul na akkoord Eerste keer in het sjabloon in; dan hoef je het nooit opnieuw te vragen.
 
 "Laatst uitgerolde taak" vind je via de relatie Sjabloon: zoek de taken die naar dit sjabloon wijzen en pak de hoogste Do-datum. Staat er al een taak met deze relatie en een Do-datum in de gekozen week, dan is het sjabloon al uitgerold: overslaan en niet melden, behalve in het telwerk aan het eind ("4 terugkerende taken, waarvan 1 stond er al").
 
-Kun je uit Interval, Eenheid en Dagen niet afleiden wanneer het sjabloon valt (velden leeg of tegenstrijdig), rol hem dan niet uit en noem hem in het overzicht met de vraag wat de bedoeling is. Gokken levert een taak op die niemand herkent.
+Kun je uit Interval, Eenheid, Dagen en Eerste keer niet afleiden wanneer het sjabloon valt (velden tegenstrijdig, of Eenheid leeg), rol hem dan niet uit en noem hem in het overzicht met de vraag wat de bedoeling is. Gokken levert een taak op die niemand herkent.
 
 ## Draaiboeken
 
-Pak de sjablonen met Soort Draaiboekstap en groepeer ze op het veld Draaiboek (bijvoorbeeld "Klantafspraak", "Workshop"). Lees dan de werk-agenda's (plannen: ja) over de horizon uit sectie 3, week voor week, en herken de agenda-items: het woord uit het veld Draaiboek komt voor in de titel, en als het sjabloon ook een agenda noemt, staat het item in die agenda.
+Pak de sjablonen met Soort Draaiboekstap en groepeer ze op het veld Draaiboek: de naam van het draaiboek (bijvoorbeeld "Klantafspraak", "Workshop"). Hoe je de afspraken van een draaiboek herkent, staat in planning.md sectie 7: per draaiboek de herkenwoorden en eventueel de agenda, bijvoorbeeld "Klantafspraak · herken aan: intake, kennismaking, strategiesessie · agenda: Werk". Lees de werk-agenda's (plannen: ja) over de horizon uit sectie 3, week voor week. Een agenda-item hoort bij een draaiboek als een van de herkenwoorden in de titel staat (hoofdletters tellen niet) en, als de regel een agenda noemt, het item in die agenda staat. Past een item bij twee draaiboeken, rol voor dat item dan niets uit en vraag welk draaiboek het is. Ontbreekt sectie 7 of staat het draaiboek er niet in, gebruik dan de naam uit het veld Draaiboek als herkenwoord.
 
 Per herkend agenda-item en per stap:
 
@@ -43,7 +50,7 @@ Per herkend agenda-item en per stap:
 
 Draaiboekstappen worden uitgerold over de hele horizon, niet alleen voor de gekozen week, zodat een stap "2 weken vooraf" niet pas opduikt als het te laat is. In stap 4 van de weekplanning komen alleen de stappen met een Do-datum in de gekozen week aan bod.
 
-Herken je in de agenda een item dat op een draaiboek lijkt maar niet matcht (zelfde soort afspraak, ander woord in de titel), noem het één keer in het overzicht met de vraag of het draaiboek erbij hoort. Leg dat niet zelf vast; het veld Draaiboek is van de klant.
+Herken je in de agenda een item dat op een draaiboek lijkt maar niet matcht (zelfde soort afspraak, ander woord in de titel), noem het één keer in het overzicht met de vraag of het draaiboek erbij hoort. Leg dat niet zelf vast; de herkenwoorden zijn van de klant. Zegt de klant ja, stel dan voor het woord aan de regel van dat draaiboek in sectie 7 toe te voegen en schrijf het na akkoord weg.
 
 ## Overzicht aan het eind van stap 2
 
