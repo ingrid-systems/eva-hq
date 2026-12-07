@@ -75,7 +75,7 @@ Een slot dat overgeslagen wordt schuift niet op naar de week erna. Wat niet geha
 Lees `references/update.md`. In het kort:
 
 1. **Ophalen.** Haal de geplaatste posts op sinds de laatste update, per gekoppeld platform: Instagram via de Instagram-koppeling (alle posts met hun cijfers in één aanroep), LinkedIn via Apify. Ververs ook de cijfers van alle regels met `Cijfers = Jong`.
-2. **Koppelen.** Koppel elke nieuwe post aan een open regel (Drafting, Review of Scheduled) volgens de koppelregels in `update.md`. Duidelijke match: de regel krijgt URL, cijfers, Caption en status Published. Herplaatsing van een eerdere post: nieuwe regel met Bron Hergebruik en Repurposed from. Geen passende open regel: nieuwe regel met Bron Eigen. Twijfel: niet koppelen, kandidaten in `Koppelen`.
+2. **Koppelen.** Koppel elke nieuwe post aan een open regel (Drafting, Review of Scheduled) volgens de koppelregels in `update.md`. Duidelijke match: de regel krijgt URL, cijfers, Caption en status Published. Herplaatsing van een eerdere post: nieuwe regel met Bron Hergebruik en Repurposed from. Geen passende open regel: nieuwe regel met Bron Eigen en een pillar volgens de vijf intent-pillars. Twijfel: niet koppelen, kandidaten in `Koppelen`. Update vult een Pillar alleen als het veld leeg is; een ingevulde Pillar verandert hij nooit.
 3. **Paren sluiten.** Bij elke gekoppelde regel met een concept in de pagina: schrijf het complete before/after-paar in `About Me/Review/` (zie `update.md`). Dat is de enige plek waar deze skill in About Me schrijft.
 4. **Cijfers afronden.** Zet een post op `Cijfers = Afgerond` volgens de regel in `update.md`.
 5. **Samenvatting.** Hoeveel posts nieuw, gekoppeld, eigen, hergeplaatst, nog te koppelen, en hoeveel paren er klaarliggen voor `@voice` in het project About Me Edits.
@@ -135,3 +135,5 @@ Update mag alles zonder akkoord: hij haalt op en registreert wat er al gebeurd i
 *Versie 08-12-2026: @planner update (geplaatste posts, cijfers en paren in Notion en About Me/Review/) vervangt @planner review; de terugblik zit in @planner maand; update en maand kunnen als ingeplande taak draaien; hergebruik uit de Content-database in plaats van het voorraadbestand; oogst kijkt naar de Oogst-log; zoeken via filters op velden.*
 
 *Versie 08-12-2026 (0.2.1): bij het tweezijdig maken van Repurposed from blijven bestaande koppelingen onder Repurposed from staan.*
+
+*Versie 08-12-2026 (0.2.2): update deelt nieuwe posts in bij de vijf intent-pillars, alleen als de Pillar leeg is; de terugblik noemt ingeschatte pillars ter controle.*

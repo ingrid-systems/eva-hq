@@ -23,14 +23,28 @@ Voor elke opgehaalde post die nog geen regel heeft (geen regel met dezelfde URL)
 1. **Kandidaten zoeken.** Open regels in de Content-database: Status Drafting, Review of Scheduled, hetzelfde platform, aangemaakt vóór de plaatsingsdatum van de post. Een post kan niet geplaatst zijn voordat het concept bestond; dat is de grens, geen aantal dagen.
 2. **Vergelijken.** Vergelijk de caption van de post met de Caption van de regel (bij Review) of met het concept in de pagina van de regel (bij Drafting en Scheduled). Kijk ook naar de Publicatie-datum van het slot.
 3. **Beslissen.**
-   - **Precies één kandidaat die duidelijk overeenkomt** (dezelfde kern, grotendeels dezelfde tekst): koppel. De regel krijgt URL, Publicatie (de echte plaatsingsdatum), Caption (de tekst zoals geplaatst), de cijfers, `Cijfers = Jong`, `Bijgewerkt op` vandaag en Status Published. Ga daarna naar stap 3 (paar sluiten).
+   - **Precies één kandidaat die duidelijk overeenkomt** (dezelfde kern, grotendeels dezelfde tekst): koppel. De regel krijgt URL, Publicatie (de echte plaatsingsdatum), Caption (de tekst zoals geplaatst), de cijfers, `Cijfers = Jong`, `Bijgewerkt op` vandaag en Status Published. Ga daarna naar stap 4 (paar sluiten).
    - **Een caption die bijna gelijk is aan een post die al Published is**: een herplaatsing. Maak een nieuwe regel met Bron Hergebruik, Repurposed from naar de oorspronkelijke regel, Pillar overgenomen van het origineel, en verder als hieronder bij een eigen post.
-   - **Geen enkele open regel die past**: een eigen post. Maak een nieuwe regel: Naam = de eerste regel van de caption in een paar woorden, Status Published, Platform, Type Marketing, Publicatie, URL, Caption, de cijfers, Bron Eigen, `Cijfers = Jong`, `Bijgewerkt op` vandaag. Pillar laat je leeg, tenzij hij ondubbelzinnig uit de tekst blijkt; `@planner maand` vraagt de lege pillars in de terugblik.
+   - **Geen enkele open regel die past**: een eigen post. Maak een nieuwe regel: Naam = de eerste regel van de caption in een paar woorden, Status Published, Platform, Type Marketing, Publicatie, URL, Caption, de cijfers, Bron Eigen, `Cijfers = Jong`, `Bijgewerkt op` vandaag. Pillar: bepaal die volgens stap 3 (Pillar bepalen) en zet in Notities `pillar ingeschat door update`.
    - **Wel passende open regels, maar geen duidelijke match** (de caption lijkt op niets, of op meer dan één): koppel niet. Maak een nieuwe regel voor de post zoals bij een eigen post, maar zet in `Koppelen` de namen van de kandidaat-regels, en zet in `Koppelen` van elke kandidaat-regel de naam en datum van de post. `@planner week` of de Content Creator legt het voor.
 
 Volledige tekst in de pagina. Zet in de pagina van elke nieuwe of gekoppelde regel onder een kop `## Geplaatst` de volledige caption, en als die er is de slidetekst. Bestaat de kop al, laat de pagina dan met rust.
 
-## 3. Paar sluiten
+## 3. Pillar bepalen
+
+Update vult de Pillar alleen als het veld leeg is: bij een nieuwe regel voor een post die niet uit een slot komt. Een pillar die al is ingevuld (door het skelet, de klant, de overzetstap of een eerdere update) verander je nooit. Zo wordt elke post precies één keer ingedeeld.
+
+Bepaal de pillar op de caption, en op de slidetekst als die er is, met de vijf intent-pillars. Kies er altijd precies één. Filtervraag bij elke post: wie of wat staat centraal?
+
+1. Authority, wat je weet: een les, methode, framework, of klantverhaal als bewijs. De klant of de lezer staat centraal. Eindigt met iets om mee te nemen.
+2. Connection, wie je bent: persoonlijk, hobby's, leven naast werk, humor, een eerlijke fout. Geen les. Jij als mens centraal.
+3. Vision, wat je gelooft: standpunten, tegen de gangbare aanname in, mic-drop momenten. Jij als leider centraal. Eindigt met een standpunt, niet met een les.
+4. Embodiment, wat je laat zien: eigen resultaten, eigen workflow, eigen experimenten of mijlpalen. Jij als bewijs centraal. Geen les, geen mening.
+5. Launch, wat je verkoopt: pitcht actief een betaald aanbod, met prijs, deadline of harde call-to-action.
+
+Klant centraal is Authority, jij centraal is Embodiment. Bij twijfel tussen die twee beslist die vraag. Nooit een zesde categorie.
+
+## 4. Paar sluiten
 
 Alleen bij een koppeling aan een regel met een concept in de pagina (een kop `## Concept (AI)`, gezet door `@content` of `@repurpose`). Schrijf één bestand in `About Me/Review/`, met als naam `Post - JJJJ-MM-DD - [korte slug].md` (de plaatsingsdatum):
 
@@ -57,7 +71,7 @@ Zet daarna in de pagina van de regel onder het concept de regel `Paar: About Me/
 
 Is `About Me/Review/` niet bereikbaar, sla deze stap over en laat de regel zonder `Paar:`-regel; de volgende run met toegang pakt hem op.
 
-## 4. Cijfers afronden
+## 5. Cijfers afronden
 
 Een post blijft `Jong` zolang zijn cijfers nog bewegen. Vergelijk bij elke run de nieuwe cijfers met de vorige.
 - Stonden weergaven, likes, reacties, opgeslagen en gedeeld bij twee runs na elkaar (vrijwel) stil, zet dan `Cijfers = Afgerond`. Vrijwel stil: minder dan een procent groei op weergaven en geen nieuwe reacties.
@@ -66,11 +80,12 @@ Een post blijft `Jong` zolang zijn cijfers nog bewegen. Vergelijk bij elke run d
 
 Bewaar de vorige stand niet in een apart veld: de stand in de regel en `Bijgewerkt op` zijn genoeg. Is de stand na een run gelijk aan de stand ervoor, noteer in Notities `stil sinds [datum]`; bij de tweede keer stil rond je af en haal je die notitie weg.
 
-## 5. Samenvatting
+## 6. Samenvatting
 
 Kort, in deze volgorde:
 - aantal nieuwe posts per platform
 - daarvan gekoppeld aan een concept, eigen, hergeplaatst
+- hoeveel pillars update zelf heeft ingeschat, met de verdeling in één regel
 - nog te koppelen (met de namen)
 - aantal paren in `About Me/Review/` dat klaarligt voor `@voice` in het project About Me Edits
 - wat er niet lukte (een platform niet gekoppeld, Apify zonder tegoed, map niet bereikbaar)

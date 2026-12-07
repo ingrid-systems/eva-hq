@@ -16,7 +16,7 @@ Zet dit compact in een tabel per onderdeel.
 
 **Wat werkte, per pillar**: van de Published-regels het gemiddelde per post van bereik (of weergaven waar bereik ontbreekt), opgeslagen en gedeeld, en bij reels de gemiddelde kijktijd en skip rate. Markeer posts met `Cijfers = Jong` en tel ze apart: hun cijfers zijn nog geen eindstand. Noem per pillar de beste post (eerste regel en het cijfer waarin hij uitspringt). Is het aantal posts per pillar te klein om iets te zeggen (één of twee), zeg dat in plaats van een conclusie te trekken.
 
-**Buiten het plan**: Published-regels met Bron Eigen zonder slot (door update aangemaakt). Noem het aantal en hun pillars. Regels zonder Pillar: vraag met de klant erbij welke pillar het was en zet die; zonder iemand erbij laat je ze leeg en noem je ze in het voorstel.
+**Buiten het plan**: Published-regels met Bron Eigen zonder slot (door update aangemaakt). Noem het aantal en hun pillars. Posts waarvan update de pillar zelf heeft ingeschat (in Notities `pillar ingeschat door update`): noem ze met eerste regel en pillar, zodat de klant kan corrigeren. Met de klant erbij pas je aan wat hij corrigeert en haal je bij alle genoemde posts de notitie weg; zonder iemand erbij noem je ze in het voorstel. Regels zonder Pillar: vraag met de klant erbij welke pillar het was en zet die; zonder iemand erbij laat je ze leeg en noem je ze in het voorstel.
 
 **Hergeplaatst**: regels met Bron Hergebruik, met naast elkaar de cijfers van de herplaatsing en van het origineel (via Repurposed from).
 
