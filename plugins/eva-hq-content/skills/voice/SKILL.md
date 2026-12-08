@@ -47,7 +47,7 @@ Draai deze skill in het project About Me Edits: dat is het enige project dat in 
 
 ## Ritme
 
-Eén keer per maand is een goed moment, na `@planner maand`. Wie weinig post, kan het per kwartaal doen. Omdat de geschiedenis meetelt, levert ook een klein aantal paren na verloop van tijd patronen op. Liggen er nog geen drie complete paren in totaal, zeg dat dan en dat het vanzelf komt; dat is geen fout.
+Eén keer per maand is een goed moment, rond de maandplanning. Of de eigenaar dit voor of na `@planner maand` doet, maakt niet uit. Wie weinig post, kan het per kwartaal doen. Omdat de geschiedenis meetelt, levert ook een klein aantal paren na verloop van tijd patronen op. Liggen er nog geen drie complete paren in totaal, zeg dat dan en dat het vanzelf komt; dat is geen fout.
 
 ## Regels
 
@@ -63,3 +63,4 @@ Eén keer per maand is een goed moment, na `@planner maand`. Wie weinig post, ka
 - Een paarbestand is onleesbaar of mist een van de twee delen: sla het over, laat het in `Review/` staan en noem het in de afsluiting.
 
 *Versie 08-12-2026: eerste versie.*
+*Versie 08-12-2026 (0.2.5): ritme zonder vaste volgorde met `@planner maand`.*
