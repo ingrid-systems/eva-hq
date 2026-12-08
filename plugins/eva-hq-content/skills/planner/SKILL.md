@@ -139,3 +139,5 @@ Update mag alles zonder akkoord: hij haalt op en registreert wat er al gebeurd i
 *Versie 08-12-2026 (0.2.2): update deelt nieuwe posts in bij de vijf intent-pillars, alleen als de Pillar leeg is; de terugblik noemt ingeschatte pillars ter controle.*
 
 *Versie 08-12-2026 (0.2.3): update per platform aan te roepen; Instagram rondt nooit af en werkt alleen veranderde regels bij; alleen LinkedIn rondt af, na vier weken; de terugblik telt elke post met zijn cijfers van dat moment.*
+
+*Versie 08-12-2026 (0.2.4): `@planner update linkedin` werkt ook zonder planner.md en zonder bestaande LinkedIn-regels; de profiel-URL wordt één keer gevraagd en in de Notities van de LinkedIn-regels bewaard.*
