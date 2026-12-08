@@ -1,6 +1,6 @@
 ---
 name: planner
-description: De maandplanner voor social content, en de plek waar je geplaatste posts en cijfers in je systeem komen. @planner update haalt geplaatste posts met tekst en cijfers op in de Content-database in Notion (ook als ingeplande taak, ook zonder maandplan). @planner maand kijkt terug en zet het skelet. @planner week vult de slots van de week. Schrijft zelf geen posts; dat doen @content en @repurpose. TRIGGERS op @planner, "@planner update", "@planner maand", "@planner week", "cijfers bijwerken", "haal mijn posts op", "maak mijn maandplan", "wat post ik deze week", "vul de slots van deze week", "hoe ging de contentmaand", "plan mijn lancering in", of elke vraag om geplaatste posts en cijfers op te halen, content in te plannen of terug te kijken op de contentmaand. Vereist de save-skill; maand en week ook planner.md uit de les 'Je planner-profiel'.
+description: De maandplanner voor social content, en de plek waar je geplaatste posts en cijfers in je systeem komen. @planner update haalt geplaatste posts met tekst en cijfers op in de Content-database in Notion (ook als ingeplande taak, ook zonder maandplan). @planner maand kijkt terug en zet het skelet. @planner week vult de slots van de week. Schrijft zelf geen posts; dat doen @content en @repurpose. TRIGGERS op @planner, "@planner update", "@planner update instagram", "@planner update linkedin", "@planner maand", "@planner week", "cijfers bijwerken", "haal mijn posts op", "maak mijn maandplan", "wat post ik deze week", "vul de slots van deze week", "hoe ging de contentmaand", "plan mijn lancering in", of elke vraag om geplaatste posts en cijfers op te halen, content in te plannen of terug te kijken op de contentmaand. Vereist de save-skill; maand en week ook planner.md uit de les 'Je planner-profiel'.
 ---
 
 # planner
@@ -15,7 +15,7 @@ Waarom alles in Notion: het maandplan, de geplaatste posts en de cijfers zijn he
 
 | Aanroep | Wanneer | Wat |
 |---|---|---|
-| `@planner update` | Wekelijks, als ingeplande taak (kan ook maandelijks of met de hand) | Geplaatste posts ophalen, koppelen aan hun regel, cijfers bijwerken, before/after-paren sluiten |
+| `@planner update` | Wekelijks, als ingeplande taak (kan ook vaker, maandelijks of met de hand; per platform met `@planner update instagram` of `@planner update linkedin`) | Geplaatste posts ophalen, koppelen aan hun regel, cijfers bijwerken, before/after-paren sluiten |
 | `@planner maand` | Begin van de maand, met de hand of als ingeplande taak | Terugblik op de vorige maand met een voorstel voor de mix, daarna het skelet voor de nieuwe maand; zonder iemand erbij als voorstel, dat pas na akkoord in Notion komt |
 | `@planner week` | Elke week, met de klant erbij | Open vragen afhandelen, dan de Inbox-slots van deze week vullen met een voorselectie |
 
@@ -74,10 +74,10 @@ Een slot dat overgeslagen wordt schuift niet op naar de week erna. Wat niet geha
 
 Lees `references/update.md`. In het kort:
 
-1. **Ophalen.** Haal de geplaatste posts op sinds de laatste update, per gekoppeld platform: Instagram via de Instagram-koppeling (alle posts met hun cijfers in één aanroep), LinkedIn via Apify. Ververs ook de cijfers van alle regels met `Cijfers = Jong`.
+1. **Ophalen.** Per gekoppeld platform, of alleen het platform dat de aanroep noemt (`@planner update instagram`, `@planner update linkedin`). Instagram via de Instagram-koppeling: elke run alle posts met hun cijfers. LinkedIn via Apify: de nieuwe posts sinds de laatste update, plus de cijfers van de LinkedIn-regels met `Cijfers = Jong`. Werk alleen regels bij waarin een cijfer veranderde.
 2. **Koppelen.** Koppel elke nieuwe post aan een open regel (Drafting, Review of Scheduled) volgens de koppelregels in `update.md`. Duidelijke match: de regel krijgt URL, cijfers, Caption en status Published. Herplaatsing van een eerdere post: nieuwe regel met Bron Hergebruik en Repurposed from. Geen passende open regel: nieuwe regel met Bron Eigen en een pillar volgens de vijf intent-pillars. Twijfel: niet koppelen, kandidaten in `Koppelen`. Update vult een Pillar alleen als het veld leeg is; een ingevulde Pillar verandert hij nooit.
 3. **Paren sluiten.** Bij elke gekoppelde regel met een concept in de pagina: schrijf het complete before/after-paar in `About Me/Review/` (zie `update.md`). Dat is de enige plek waar deze skill in About Me schrijft.
-4. **Cijfers afronden.** Zet een post op `Cijfers = Afgerond` volgens de regel in `update.md`.
+4. **Cijfers afronden, alleen LinkedIn.** Een LinkedIn-post gaat vier weken na plaatsing op `Cijfers = Afgerond` en wordt daarna niet meer opgehaald. Instagram-posts rond je nooit af.
 5. **Samenvatting.** Hoeveel posts nieuw, gekoppeld, eigen, hergeplaatst, nog te koppelen, en hoeveel paren er klaarliggen voor `@voice` in het project About Me Edits.
 
 Update mag alles zonder akkoord: hij haalt op en registreert wat er al gebeurd is. Hij zet nooit een regel op Discarded en koppelt nooit bij twijfel.
@@ -137,3 +137,5 @@ Update mag alles zonder akkoord: hij haalt op en registreert wat er al gebeurd i
 *Versie 08-12-2026 (0.2.1): bij het tweezijdig maken van Repurposed from blijven bestaande koppelingen onder Repurposed from staan.*
 
 *Versie 08-12-2026 (0.2.2): update deelt nieuwe posts in bij de vijf intent-pillars, alleen als de Pillar leeg is; de terugblik noemt ingeschatte pillars ter controle.*
+
+*Versie 08-12-2026 (0.2.3): update per platform aan te roepen; Instagram rondt nooit af en werkt alleen veranderde regels bij; alleen LinkedIn rondt af, na vier weken; de terugblik telt elke post met zijn cijfers van dat moment.*
